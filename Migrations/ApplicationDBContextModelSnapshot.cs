@@ -15,7 +15,7 @@ partial class ApplicationDBContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261108165932_AddDisplayOrderDataToCategoryTable";
+    public override string LastMigrationId => "20261208185906_PrimaryCategoryValidation";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -39,7 +39,8 @@ partial class ApplicationDBContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
                 b.HasKey("CategoryId");
 
@@ -78,15 +79,21 @@ partial class ApplicationDBContextModelSnapshot : ModelSnapshot
                     },
                     new
                     {
-                        CategoryId = 7,
+                        CategoryId = 6,
                         DisplayOrder = 6,
                         Name = "Colliers"
                     },
                     new
                     {
-                        CategoryId = 6,
+                        CategoryId = 7,
                         DisplayOrder = 7,
                         Name = "Piercings"
+                    },
+                    new
+                    {
+                        CategoryId = 8,
+                        DisplayOrder = 8,
+                        Name = "Bundles"
                     });
             });
 #pragma warning restore 612, 618

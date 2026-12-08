@@ -2,6 +2,7 @@ using GemJam.Data;
 using GemJam.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace GemJam.Controllers
@@ -26,9 +27,17 @@ namespace GemJam.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(Category category)
         {
-            _context.Categories.Add(category);
-            _context.SaveChanges();
-            return RedirectToAction("index");
+            if(!String.IsNullOrWhiteSpace(category.Name) && _context.Categories.Any(c => c.Name.ToLower() == category.Name.ToLower()))
+            {
+                ModelState.AddModelError("", "Category name already exists!");
+            }
+            if (ModelState.IsValid)
+            {   
+                _context.Categories.Add(category);
+                _context.SaveChanges();
+                return RedirectToAction("index");
+            }
+            return View();
         }
     }
 }
